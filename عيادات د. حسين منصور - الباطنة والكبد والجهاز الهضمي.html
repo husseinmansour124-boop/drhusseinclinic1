@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادات دكتور حسين منصور | الباطنة العامة والكبد والجهاز الهضمي والحميات</title>
+    
+    <!-- أيقونة المتصفح (Favicon) بشعار العيادة HM -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23ffffff'/%3E%3Cg fill='none' stroke-width='5.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M55 14 L55 28 C55 34 48 36 42 36 C25 36 18 48 18 65 C18 82 24 88 33 88 C43 88 53 78 65 76 C77 74 84 68 84 56' stroke='%231E6B9B'/%3E%3Cpath d='M61 14 L61 28 C61 33 65 36 72 36 C89 36 98 41 98 47 C98 52 92 56 87 60' stroke='%234A9BD1'/%3E%3Cpath d='M33 48 C30 57 29 66 30 74 C31 78 35 78 37 74 C39 69 40 63 41 59 C45 59 50 58 53 56 C53 63 52 70 53 75 C54 78 58 78 60 75' stroke='%23439666'/%3E%3Cpath d='M53 45 C53 49 53 53 53 56' stroke='%234A9BD1'/%3E%3Cpath d='M60 75 C63 69 65 56 67 48 C70 57 73 63 76 63 C79 63 82 56 85 48 C86 58 86 71 84 78 C81 84 73 86 62 86 L49 86 C44 86 44 92 49 92 L75 92 C80 92 80 98 75 98 L53 98 C48 98 48 104 53 104 L61 104 L61 109' stroke='%234A9BD1'/%3E%3C/g%3E%3C/svg%3E">
+    
+    <!-- استدعاء خطوط Google Fonts (Cairo & Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء مكتبة FontAwesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- تخصيص إعدادات Tailwind والألوان والخطوط -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            primary: '#0F4C81',    // أزرق طبي هادئ وموثوق
+                            dark: '#0A355C',       // أزرق داكن للتمرير
+                            secondary: '#00A896',  // أخضر فيروزي طبي
+                            light: '#E6F4F1',      // خلفية فيروزية فاتحة جداً
+                            bg: '#F8FAFC',         // خلفية رمادية فاتحة جداً
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#1EBE5D',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(15, 76, 129, 0.08)',
+                        'card': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2s infinite cubic-bezier(0.24, 0, 0.38, 1);
+        }
+
+        .faq-content {
+            transition: max-height 0.35s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-item.active .faq-content {
+            max-height: 350px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-medical-secondary selection:text-white pb-16 sm:pb-0">
+
+    <!-- رسالة تنبيه مخصصة -->
+    <div id="toast-notification" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-50 hidden transition-all duration-300 w-11/12 max-w-md">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium border border-slate-700">
+            <i class="fa-solid fa-circle-check text-medical-secondary text-lg shrink-0"></i>
+            <span id="toast-message">رسالة تنبيه</span>
+        </div>
+    </div>
+
+    <!-- 1. شريط التنقل العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار واسم الطبيب -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 p-1 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:border-medical-secondary/50 transition-all shrink-0">
+                        <!-- شعار عيادات د. حسين منصور (HM + الكبد والجهاز الهضمي) -->
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="شعار عيادات دكتور حسين منصور HM">
+                            <defs>
+                                <linearGradient id="hmBlueGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#58AEE0"/>
+                                    <stop offset="50%" stop-color="#2B7BB0"/>
+                                    <stop offset="100%" stop-color="#17527C"/>
+                                </linearGradient>
+                                <linearGradient id="hmGreenGradNav" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#53AA77"/>
+                                    <stop offset="100%" stop-color="#357A52"/>
+                                </linearGradient>
+                            </defs>
+                            <g fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- المريء الأيسر والحد الخارجي لفص الكبد -->
+                                <path d="M54 12 L54 27 C54 33 47 36 40 36 C23 36 16 49 16 66 C16 83 23 89 32 89 C42 89 53 79 65 77 C77 75 84 68 84 56" stroke="url(#hmBlueGradNav)"/>
+                                <!-- خط ظل داخلي ناعم للكبد لإعطاء عمق ثلاثي الأبعاد -->
+                                <path d="M23 58 C24 46 31 41 42 41" stroke="#58AEE0" stroke-width="2.5" opacity="0.65"/>
+                                <!-- المريء الأيمن والفص الأيمن للكبد -->
+                                <path d="M61 12 L61 27 C61 32 65 36 73 36 C91 36 101 41 101 47 C101 52 94 56 88 61" stroke="url(#hmBlueGradNav)"/>
+                                <!-- الجزء العلوي الأزرق من الساق اليمنى لحرف H -->
+                                <path d="M53 43 C53 47 53 51 53 55" stroke="url(#hmBlueGradNav)"/>
+                                <!-- حرف H باللون الأخضر الزمردي -->
+                                <path d="M32 47 C29 56 28 66 29 74 C30 78 34 78 36 74 C38 69 39 63 40 58 C44 58 49 57 53 55 C53 62 52 70 53 75 C54 78 58 78 60 75" stroke="url(#hmGreenGradNav)"/>
+                                <!-- حرف M المتصل والتفافات الأمعاء الدقيقة في الأسفل -->
+                                <path d="M60 75 C63 69 65 55 67 47 C70 56 73 63 76 63 C79 63 82 56 85 47 C86 58 86 71 84 79 C81 85 73 87 62 87 L48 87 C43 87 43 93 48 93 L75 93 C80 93 80 99 75 99 L52 99 C47 99 47 105 52 105 L61 105 L61 111" stroke="url(#hmBlueGradNav)"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-extrabold text-medical-primary leading-tight">عيادات د. حسين منصور</span>
+                        <span class="block text-xs text-slate-500 font-medium">الباطنة والكبد والجهاز الهضمي والحميات</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل للشاشات الكبيرة -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#home" class="text-slate-700 hover:text-medical-primary font-semibold text-sm transition-colors">الرئيسية</a>
+                    <a href="#about" class="text-slate-700 hover:text-medical-primary font-semibold text-sm transition-colors">عن الدكتور</a>
+                    <a href="#services" class="text-slate-700 hover:text-medical-primary font-semibold text-sm transition-colors">الخدمات الطبية</a>
+                    <a href="#branches" class="text-slate-700 hover:text-medical-primary font-semibold text-sm transition-colors">فروع العيادات</a>
+                    <a href="#faq" class="text-slate-700 hover:text-medical-primary font-semibold text-sm transition-colors">الأسئلة الشائعة</a>
+                    <a href="#booking" class="text-slate-700 hover:text-medical-primary font-semibold text-sm transition-colors">احجز موعدك</a>
+                </nav>
+
+                <!-- أزرار الإجراءات السريعة -->
+                <div class="hidden sm:flex items-center gap-2.5">
+                    <a href="tel:+201043480076" class="bg-medical-bg hover:bg-medical-primary text-medical-primary hover:text-white border border-medical-primary/20 px-4 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i>
+                        <span dir="ltr">01043480076</span>
+                    </a>
+                    <a href="#booking" class="bg-whatsapp hover:bg-whatsapp-dark text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm hover:shadow transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>حجز واتساب</span>
+                    </a>
+                </div>
+
+                <!-- زر القائمة للموبايل -->
+                <button id="mobile-menu-btn" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للموبايل -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-medical-bg hover:text-medical-primary font-semibold">الرئيسية</a>
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-medical-bg hover:text-medical-primary font-semibold">عن الدكتور</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-medical-bg hover:text-medical-primary font-semibold">الخدمات الطبية</a>
+            <a href="#branches" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-medical-bg hover:text-medical-primary font-semibold">فروع العيادات (الحامول - ٦٩ - غرب تيرة)</a>
+            <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-medical-bg hover:text-medical-primary font-semibold">الأسئلة الشائعة</a>
+            <a href="#booking" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-700 hover:bg-medical-bg hover:text-medical-primary font-semibold">نموذج الحجز السريع</a>
+            <div class="pt-3 flex flex-col gap-2">
+                <a href="https://wa.me/201043480076?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%D8%B5%D9%88%D8%B1" target="_blank" rel="noopener" class="w-full bg-whatsapp text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>احجز عبر واتساب</span>
+                </a>
+                <a href="tel:+201043480076" class="w-full bg-medical-primary text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span dir="ltr">01043480076</span>
+                    <span>اتصل الآن</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. القسم الترحيبي (Hero Section) -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-white via-medical-bg to-white pt-10 pb-16 lg:pt-20 lg:pb-24">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-medical-secondary/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-medical-primary/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- النص الترحيبي وأزرار الحجز -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-medical-light text-medical-primary font-bold text-xs sm:text-sm border border-medical-secondary/20">
+                        <span class="w-2 h-2 rounded-full bg-medical-secondary animate-ping"></span>
+                        <span>رعاية طبية متكاملة في الحامول و٦٩ وغرب تيرة</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+                        عيادات دكتور حسين منصور
+                        <span class="block text-medical-primary text-2xl sm:text-3xl lg:text-4xl mt-2">للباطنة العامة والكبد والجهاز الهضمي والحميات</span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        <strong>بكالوريوس الطب والجراحة - جامعة الأزهر بالقاهرة | زميل أمراض الباطنة والكبد والجهاز الهضمي.</strong><br>
+                        نقدم تشخيصاً دقيقاً ورعاية صحية شاملة لأمراض الكبد والمعدة والقولون، ومتابعة السكر وضغط الدم، مع توفر الفحص بالأشعة التليفزيونية (السونار) داخل العيادة.
+                    </p>
+
+                    <!-- أزرار التواصل والحجز المباشر -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="https://wa.me/201043480076?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%D8%B5%D9%88%D8%B1" target="_blank" rel="noopener"
+                           class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-base shadow-lg shadow-whatsapp/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>احجز عبر واتساب</span>
+                        </a>
+
+                        <a href="tel:+201043480076"
+                           class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-medical-primary hover:bg-medical-dark text-white font-bold text-base shadow-lg shadow-medical-primary/20 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-phone-volume text-lg"></i>
+                            <span dir="ltr">01043480076</span>
+                            <span>اتصل الآن</span>
+                        </a>
+                    </div>
+
+                    <!-- مؤشرات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-lg sm:text-2xl font-extrabold text-medical-primary">3 فروع</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">الحامول • ٦٩ • غرب تيرة</p>
+                        </div>
+                        <div>
+                            <p class="text-lg sm:text-2xl font-extrabold text-medical-secondary">سونار حديث</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">أشعة تليفزيونية بالعيادة</p>
+                        </div>
+                        <div>
+                            <p class="text-lg sm:text-2xl font-extrabold text-medical-primary">زمالة طبية</p>
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">الباطنة والكبد والجهاز الهضمي</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية لصورة الدكتور حسين منصور -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-medical-primary to-medical-secondary rounded-3xl transform rotate-3 opacity-15"></div>
+                        
+                        <div class="relative bg-white p-4 sm:p-5 rounded-3xl shadow-soft border border-slate-100">
+                            <div class="relative rounded-2xl overflow-hidden bg-medical-light aspect-[4/4.3] flex items-center justify-center group">
+                                <img id="hero-doctor-img"
+                                     src="1000598304.jpg" 
+                                     alt="دكتور حسين منصور - زميل أمراض الباطنة والكبد والجهاز الهضمي"
+                                     style="object-fit: cover; object-position: center 25%;"
+                                     onerror="handleDoctorImgFallback(this)"
+                                     class="w-full h-full transition-transform duration-500 group-hover:scale-[1.02]">
+                                
+                                <!-- زر معاينة سريعة للصورة في حال عدم وجود الملف المحلي بجانب الصفحة -->
+                                <label for="upload-doctor-photo" id="photo-preview-helper" title="اختر ملف الصورة الشخصية للمعاينة الفورية"
+                                       class="hidden absolute top-3 left-3 bg-slate-900/80 hover:bg-medical-primary text-white text-xs font-bold px-3 py-1.5 rounded-xl backdrop-blur-sm cursor-pointer transition-colors flex items-center gap-1.5 shadow-md">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>تحديد ملف الصورة</span>
+                                </label>
+                                <input type="file" id="upload-doctor-photo" accept="image/*" class="hidden">
+
+                                <!-- شارة تعريفية أسفل الصورة -->
+                                <div class="absolute bottom-3 right-3 left-3 bg-white/95 backdrop-blur-sm p-3.5 rounded-2xl shadow-md border border-slate-100 flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/80 p-1 flex items-center justify-center shrink-0 shadow-xs">
+                                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <g fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M54 12 L54 27 C54 33 47 36 40 36 C23 36 16 49 16 66 C16 83 23 89 32 89 C42 89 53 79 65 77 C77 75 84 68 84 56" stroke="#1E6B9B"/>
+                                                <path d="M61 12 L61 27 C61 32 65 36 73 36 C91 36 101 41 101 47 C101 52 94 56 88 61" stroke="#4A9BD1"/>
+                                                <path d="M53 43 C53 47 53 51 53 55" stroke="#4A9BD1"/>
+                                                <path d="M32 47 C29 56 28 66 29 74 C30 78 34 78 36 74 C38 69 39 63 40 58 C44 58 49 57 53 55 C53 62 52 70 53 75 C54 78 58 78 60 75" stroke="#439666"/>
+                                                <path d="M60 75 C63 69 65 55 67 47 C70 56 73 63 76 63 C79 63 82 56 85 47 C86 58 86 71 84 79 C81 85 73 87 62 87 L48 87 C43 87 43 93 48 93 L75 93 C80 93 80 99 75 99 L52 99 C47 99 47 105 52 105 L61 105 L61 111" stroke="#4A9BD1"/>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-900">د. حسين منصور</p>
+                                        <p class="text-xs text-slate-500">زميل أمراض الباطنة والكبد والجهاز الهضمي</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قسم عن الدكتور والدرجة العلمية (About Section) -->
+    <section id="about" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-medical-bg rounded-3xl p-6 sm:p-10 lg:p-14 border border-slate-100 shadow-soft">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- المؤهلات والخبرات -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-white shadow-md bg-medical-light shrink-0">
+                                <img id="about-doctor-img"
+                                     src="1000598304.jpg"
+                                     alt="دكتور حسين منصور"
+                                     style="object-fit: cover; object-position: center 22%;"
+                                     onerror="handleDoctorImgFallback(this)"
+                                     class="w-full h-full">
+                            </div>
+                            <div>
+                                <div class="inline-block px-3.5 py-1 rounded-xl bg-medical-primary/10 text-medical-primary font-bold text-xs mb-1.5">
+                                    السيرة العلمية والتخصص
+                                </div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                                    دكتور حسين منصور
+                                    <span class="block text-sm sm:text-base font-bold text-medical-secondary mt-1">زميل أمراض الباطنة والكبد والجهاز الهضمي</span>
+                                </h2>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            يحرص الدكتور حسين منصور على تقديم خدمة طبية متميزة قائمة على التشخيص الدقيق والاستماع الجيد لشكوى كل مريض، مع وضع خطط علاجية واضحة ومتابعة مستمرة لحالات الجهاز الهضمي والكبد، الأمراض المعدية والحميات، والأمراض المزمنة مثل السكري وارتفاع ضغط الدم.
+                        </p>
+
+                        <!-- بطاقات الدرجة العلمية -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-medical-light text-medical-primary flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">بكالوريوس الطب والجراحة</h3>
+                                    <p class="text-xs text-slate-500 mt-1">جامعة الأزهر بالقاهرة</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-medical-light text-medical-secondary flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-certificate text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">زميل أمراض الباطنة</h3>
+                                    <p class="text-xs text-slate-500 mt-1">والكبد والجهاز الهضمي</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-medical-light text-medical-primary flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-laptop-medical text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">الأشعة التليفزيونية (السونار)</h3>
+                                    <p class="text-xs text-slate-500 mt-1">فحص فوري للبطن والحوض أثناء الكشف</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                                <div class="w-10 h-10 rounded-xl bg-medical-light text-medical-secondary flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-hospital-user text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">3 عيادات لخدمتكم</h3>
+                                    <p class="text-xs text-slate-500 mt-1">الحامول • ٦٩ • غرب تيرة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مميزات الرعاية بالعيادة -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-br from-medical-primary to-medical-dark text-white p-7 sm:p-8 rounded-3xl shadow-lg space-y-6">
+                            <h3 class="text-xl font-bold flex items-center gap-2.5">
+                                <i class="fa-solid fa-shield-heart text-medical-secondary text-2xl"></i>
+                                <span>رعاية طبية تثق بها</span>
+                            </h3>
+                            <ul class="space-y-4 text-sm text-slate-100">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-medical-secondary text-lg mt-0.5"></i>
+                                    <span><strong>تشخيص متكامل:</strong> الجمع بين الفحص الإكلينيكي الدقيق والأشعة التليفزيونية في نفس الزيارة.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-medical-secondary text-lg mt-0.5"></i>
+                                    <span><strong>قرب جغرافي:</strong> تواجد العيادات في الحامول و٦٩ وغرب تيرة لتسهيل وصول المرضى دون عناء السفر.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-medical-secondary text-lg mt-0.5"></i>
+                                    <span><strong>متابعة الحالات المزمنة:</strong> وضع جداول متابعة دقيقة لمرضى السكر والضغط والكبد.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-medical-secondary text-lg mt-0.5"></i>
+                                    <span><strong>حجز وتواصل سهل:</strong> إمكانية الحجز المسبق عبر الواتساب أو الاتصال الهاتفي لتقليل وقت الانتظار.</span>
+                                </li>
+                            </ul>
+                            <div class="pt-2">
+                                <a href="#booking" class="block w-full py-3.5 rounded-2xl bg-white text-medical-primary hover:bg-medical-light font-bold text-center text-sm transition-colors">
+                                    احجز موعدك في أقرب فرع إليك
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم الخدمات الطبية والتخصصات (Services Grid) -->
+    <section id="services" class="py-16 lg:py-24 bg-medical-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-medical-light text-medical-secondary font-bold text-xs">
+                    تخصصات العيادة
+                </span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+                    الخدمات الطبية بالعيادات
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    نقدم رعاية طبية متخصصة ومتكاملة في التخصصات التالية بأحدث الوسائل التشخيصية والعلاجية.
+                </p>
+            </div>
+
+            <!-- شبكة الخدمات الأربعة الرئيسية -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                
+                <!-- خدمة 1: أمراض الباطنة العامة والحميات -->
+                <div class="bg-white p-7 sm:p-8 rounded-3xl border border-slate-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all group flex flex-col sm:flex-row items-start gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-medical-light text-medical-primary group-hover:bg-medical-primary group-hover:text-white transition-colors flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-temperature-high"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">أمراض الباطنة العامة والحميات</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            تشخيص وعلاج حالات ارتفاع الحرارة والحميات، الالتهابات الفيروسية والبكتيرية، أمراض الجهاز التنفسي، الأنيميا ونقص الفيتامينات، واضطرابات الغدة الدرقية، مع وضع خطط علاجية دقيقة وآمنة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- خدمة 2: أمراض الكبد والجهاز الهضمي -->
+                <div class="bg-white p-7 sm:p-8 rounded-3xl border border-slate-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all group flex flex-col sm:flex-row items-start gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-medical-light text-medical-secondary group-hover:bg-medical-secondary group-hover:text-white transition-colors flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-staff-snake"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">أمراض الكبد والجهاز الهضمي</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            علاج التهابات وقرحة المعدة، جرثومة المعدة، ارتجاع المريء، متلازمة القولون العصبي والانتفاخ، بالإضافة إلى متابعة وعلاج دهون الكبد، ارتفاع الإنزيمات، والتهابات وحصوات المرارة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- خدمة 3: متابعة السكر وضغط الدم -->
+                <div class="bg-white p-7 sm:p-8 rounded-3xl border border-slate-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all group flex flex-col sm:flex-row items-start gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-medical-light text-medical-primary group-hover:bg-medical-primary group-hover:text-white transition-colors flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">متابعة السكر وضغط الدم</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            برامج متابعة دورية لضبط مستويات السكر في الدم والسكر التراكمي، وعلاج ارتفاع ضغط الدم والدهون الثلاثية والكوليسترول، للوقاية من المضاعفات والحفاظ على صحة القلب والكلى والأعصاب.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- خدمة 4: الكشف بالأشعة التليفزيونية -->
+                <div class="bg-white p-7 sm:p-8 rounded-3xl border border-slate-100 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all group flex flex-col sm:flex-row items-start gap-5">
+                    <div class="w-16 h-16 rounded-2xl bg-medical-light text-medical-secondary group-hover:bg-medical-secondary group-hover:text-white transition-colors flex items-center justify-center text-3xl shrink-0">
+                        <i class="fa-solid fa-laptop-medical"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">الكشف بالأشعة التليفزيونية</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            فحص دقيق ومباشر بالموجات فوق الصوتية (السونار) على البطن والحوض داخل العيادة لتقييم حالة الكبد، المرارة، الطحال، الكلى، والبنكرياس بدقة عالية لتأكيد التشخيص فوراً.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم فروع وعناوين العيادات (Branches Section) -->
+    <section id="branches" class="py-16 lg:py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-medical-primary/10 text-medical-primary font-bold text-xs">
+                    أماكن تواجدنا
+                </span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+                    عناوين فروع عيادات د. حسين منصور
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    نستقبلكم في فروعنا الثلاثة؛ اختر الفرع الأقرب إليك واحجز موعدك مباشرة عبر واتساب أو الهاتف.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- الفرع الأول: عيادة الحامول -->
+                <div class="bg-medical-bg rounded-3xl p-7 border border-slate-200/70 shadow-card hover:shadow-soft hover:border-medical-primary/30 transition-all flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-medical-primary text-white text-xs font-bold">
+                                <i class="fa-solid fa-hospital"></i>
+                                <span>الفرع الرئيسي</span>
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-white text-medical-primary flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-extrabold text-slate-900">عيادة الحامول</h3>
+                        
+                        <div class="space-y-2.5">
+                            <p class="text-slate-600 text-sm leading-relaxed flex items-start gap-2.5 bg-white p-3.5 rounded-2xl border border-slate-100">
+                                <i class="fa-solid fa-map-pin text-medical-secondary mt-1 shrink-0"></i>
+                                <span>شارع البحر، بجوار التأمين الصحي، <strong>برج ريتال</strong>.</span>
+                            </p>
+                            <div class="text-slate-700 text-xs sm:text-sm leading-relaxed flex items-start gap-2.5 bg-medical-light/70 p-3.5 rounded-2xl border border-medical-secondary/20">
+                                <i class="fa-regular fa-clock text-medical-primary mt-0.5 text-base shrink-0"></i>
+                                <div>
+                                    <span class="font-bold text-medical-primary block mb-0.5">مواعيد العمل:</span>
+                                    <span>يومياً ما عدا الثلاثاء، من الساعة <strong>١٢ ظهراً حتى ٥ مساءً</strong>.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-4 border-t border-slate-200/70 flex flex-col gap-2.5">
+                        <button type="button" onclick="selectBranchAndScroll('عيادة الحامول')"
+                                class="w-full py-3 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>احجز في عيادة الحامول</span>
+                        </button>
+                        <a href="tel:+201043480076" class="w-full py-2.5 rounded-xl bg-white hover:bg-medical-primary text-medical-primary hover:text-white border border-slate-200 font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>اتصال للاستعلام عن المواعيد</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- الفرع الثاني: عيادة ٦٩ -->
+                <div class="bg-medical-bg rounded-3xl p-7 border border-slate-200/70 shadow-card hover:shadow-soft hover:border-medical-secondary/40 transition-all flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-medical-secondary text-white text-xs font-bold">
+                                <i class="fa-solid fa-clinic-medical"></i>
+                                <span>فرع ٦٩</span>
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-white text-medical-secondary flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-extrabold text-slate-900">عيادة ٦٩</h3>
+                        
+                        <div class="space-y-2.5">
+                            <p class="text-slate-600 text-sm leading-relaxed flex items-start gap-2.5 bg-white p-3.5 rounded-2xl border border-slate-100">
+                                <i class="fa-solid fa-map-pin text-medical-primary mt-1 shrink-0"></i>
+                                <span>العنابر، بجوار <strong>صيدلية د. عبدالله عبدالوهاب</strong>.</span>
+                            </p>
+                            <div class="text-slate-700 text-xs sm:text-sm leading-relaxed flex items-start gap-2.5 bg-medical-light/70 p-3.5 rounded-2xl border border-medical-secondary/20">
+                                <i class="fa-regular fa-clock text-medical-secondary mt-0.5 text-base shrink-0"></i>
+                                <div>
+                                    <span class="font-bold text-medical-secondary block mb-0.5">مواعيد العمل:</span>
+                                    <span>الاثنين والجمعة، من الساعة <strong>٥ مساءً حتى ١٠ مساءً</strong>.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-4 border-t border-slate-200/70 flex flex-col gap-2.5">
+                        <button type="button" onclick="selectBranchAndScroll('عيادة ٦٩')"
+                                class="w-full py-3 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>احجز في عيادة ٦٩</span>
+                        </button>
+                        <a href="tel:+201043480076" class="w-full py-2.5 rounded-xl bg-white hover:bg-medical-primary text-medical-primary hover:text-white border border-slate-200 font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>اتصال للاستعلام عن المواعيد</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- الفرع الثالث: عيادة غرب تيرة -->
+                <div class="bg-medical-bg rounded-3xl p-7 border border-slate-200/70 shadow-card hover:shadow-soft hover:border-medical-primary/30 transition-all flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-medical-primary text-white text-xs font-bold">
+                                <i class="fa-solid fa-clinic-medical"></i>
+                                <span>فرع غرب تيرة</span>
+                            </span>
+                            <div class="w-10 h-10 rounded-2xl bg-white text-medical-primary flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-extrabold text-slate-900">عيادة غرب تيرة</h3>
+                        
+                        <div class="space-y-2.5">
+                            <p class="text-slate-600 text-sm leading-relaxed flex items-start gap-2.5 bg-white p-3.5 rounded-2xl border border-slate-100">
+                                <i class="fa-solid fa-map-pin text-medical-secondary mt-1 shrink-0"></i>
+                                <span>شارع نقطة الشرطة، أمام <strong>صيدلية د. محمود عصفور</strong>.</span>
+                            </p>
+                            <div class="text-slate-700 text-xs sm:text-sm leading-relaxed flex items-start gap-2.5 bg-medical-light/70 p-3.5 rounded-2xl border border-medical-secondary/20">
+                                <i class="fa-regular fa-clock text-medical-primary mt-0.5 text-base shrink-0"></i>
+                                <div>
+                                    <span class="font-bold text-medical-primary block mb-0.5">مواعيد العمل:</span>
+                                    <span>السبت والأحد والأربعاء والخميس، من الساعة <strong>٥ مساءً حتى ١٠ مساءً</strong>.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-4 border-t border-slate-200/70 flex flex-col gap-2.5">
+                        <button type="button" onclick="selectBranchAndScroll('عيادة غرب تيرة')"
+                                class="w-full py-3 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>احجز في عيادة غرب تيرة</span>
+                        </button>
+                        <a href="tel:+201043480076" class="w-full py-2.5 rounded-xl bg-white hover:bg-medical-primary text-medical-primary hover:text-white border border-slate-200 font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>اتصال للاستعلام عن المواعيد</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. قسم الأسئلة الشائعة ونصائح طبية (FAQ Accordion) -->
+    <section id="faq" class="py-16 lg:py-24 bg-medical-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-medical-light text-medical-secondary font-bold text-xs">
+                    إرشادات طبية وتنظيمية
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    الأسئلة الشائعة والتحضير للفحوصات
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    معلومات تهمك قبل الحضور للكشف أو إجراء الأشعة التليفزيونية (السونار).
+                </p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- سؤال 1 -->
+                <div class="faq-item active bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-medical-primary transition-colors">
+                        <span class="text-base sm:text-lg">كيف أستعد لفحص الأشعة التليفزيونية (السونار) على البطن والحوض؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-medical-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        للحصول على أوضح صورة للكبد والمرارة والبنكرياس، يُفضل الصيام عن الطعام والمشروبات (ما عدا الماء) لمدة <strong>6 إلى 8 ساعات</strong> قبل الفحص. وفي حال فحص الكلى والحوض، يُنصح بشرب 3 إلى 4 أكواب من الماء قبل الكشف بساعة وعدم التبول.
+                    </div>
+                </div>
+
+                <!-- سؤال 2 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-medical-primary transition-colors">
+                        <span class="text-base sm:text-lg">كيف يتم حجز المواعيد في فروع الحامول و٦٩ وغرب تيرة؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-medical-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        يمكنك الحجز المسبق بسهولة من خلال إرسال رسالة عبر واتساب أو الاتصال على الرقم الموحد للعيادات <strong dir="ltr">01043480076</strong> وتحديد الفرع المطلوب (عيادة الحامول، عيادة ٦٩، أو عيادة غرب تيرة) لتأكيد مواعيد تواجد الدكتور.
+                    </div>
+                </div>
+
+                <!-- سؤال 3 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-medical-primary transition-colors">
+                        <span class="text-base sm:text-lg">ما الذي يجب إحضاره عند زيارة متابعة السكر وضغط الدم؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-medical-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        يُفضل إحضار دفتر قياسات السكر والضغط المنزلية خلال الأيام السابقة، بالإضافة إلى أحدث تحليل للسكر التراكمي (HbA1c) ووظائف الكلى والدهون إن وجدت، وكذلك علب أو أسماء الأدوية التي تتناولها بانتظام.
+                    </div>
+                </div>
+
+                <!-- سؤال 4 -->
+                <div class="faq-item bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-medical-primary transition-colors">
+                        <span class="text-base sm:text-lg">متى يجب استشارة الطبيب بخصوص جرثومة المعدة والحموضة؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-medical-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        عند الشعور بألم أو حرقان متكرر في فم المعدة، ارتجاع الحمض، الغثيان، أو الانتفاخ المستمر؛ يُنصح بمراجعة الطبيب لتحديد الفحص المناسب ووصف البروتوكول العلاجي الصحيح دون إفراط في المسكنات أو أدوية المعدة.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. قسم الحجز السريع عبر واتساب والاتصال (Booking Section) -->
+    <section id="booking" class="py-16 lg:py-24 bg-gradient-to-b from-white to-medical-bg border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-whatsapp/15 text-emerald-700 font-bold text-xs">
+                    حجز المواعيد والتواصل
+                </span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">
+                    احجز موعدك الآن بضغطة زر
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    اختر الفرع ونوع الخدمة وأرسل طلب الحجز مباشرة إلى واتساب العيادة، أو تواصل معنا هاتفياً.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- أداة تجهيز رسالة الحجز الذكي عبر واتساب -->
+                <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl shadow-soft border border-slate-100">
+                    <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-slate-100">
+                        <div class="w-12 h-12 rounded-2xl bg-whatsapp/15 text-whatsapp flex items-center justify-center text-2xl shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">نموذج الحجز السريع عبر واتساب</h3>
+                            <p class="text-xs text-slate-500">سيتم صياغة رسالتك تلقائياً وتوجيهك إلى رقم واتساب العيادة (<span dir="ltr">01043480076</span>)</p>
+                        </div>
+                    </div>
+
+                    <form id="whatsapp-booking-form" class="space-y-5">
+                        <!-- اسم المريض -->
+                        <div>
+                            <label for="patient-name" class="block text-sm font-bold text-slate-700 mb-2">اسم المريض بالكامل <span class="text-rose-500">*</span></label>
+                            <input type="text" id="patient-name" placeholder="اكتب اسم المريض هنا..." required
+                                   class="w-full px-4 py-3.5 rounded-2xl bg-medical-bg border border-slate-200 focus:border-medical-primary focus:bg-white focus:outline-none text-sm transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- اختيار الفرع -->
+                            <div>
+                                <label for="clinic-branch" class="block text-sm font-bold text-slate-700 mb-2">اختر فرع العيادة <span class="text-rose-500">*</span></label>
+                                <select id="clinic-branch"
+                                        class="w-full px-4 py-3.5 rounded-2xl bg-medical-bg border border-slate-200 focus:border-medical-primary focus:bg-white focus:outline-none text-sm font-semibold text-slate-800 transition-colors">
+                                    <option value="عيادة الحامول (شارع البحر - برج ريتال)" data-branch-key="hamool">عيادة الحامول</option>
+                                    <option value="عيادة ٦٩ (العنابر - بجوار صيدلية د. عبدالله عبدالوهاب)" data-branch-key="69">عيادة ٦٩</option>
+                                    <option value="عيادة غرب تيرة (شارع نقطة الشرطة)" data-branch-key="gharb">عيادة غرب تيرة</option>
+                                </select>
+                            </div>
+
+                            <!-- نوع الخدمة -->
+                            <div>
+                                <label for="visit-type" class="block text-sm font-bold text-slate-700 mb-2">نوع الخدمة المطلوبة</label>
+                                <select id="visit-type"
+                                        class="w-full px-4 py-3.5 rounded-2xl bg-medical-bg border border-slate-200 focus:border-medical-primary focus:bg-white focus:outline-none text-sm transition-colors">
+                                    <option value="كشف باطنة عامة وحميات">كشف باطنة عامة وحميات</option>
+                                    <option value="كشف كبد وجهاز هضمي">كشف كبد وجهاز هضمي</option>
+                                    <option value="متابعة السكر وضغط الدم">متابعة السكر وضغط الدم</option>
+                                    <option value="كشف + أشعة تليفزيونية (سونار)">كشف + أشعة تليفزيونية (سونار)</option>
+                                    <option value="إعادة كشف / استشارة">إعادة كشف / استشارة</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- تنبيه مواعيد الفرع المختار تلقائياً -->
+                        <div id="branch-schedule-banner" class="p-4 rounded-2xl bg-medical-light/80 border border-medical-secondary/30 flex items-start gap-3 transition-all">
+                            <i class="fa-solid fa-calendar-check text-medical-primary text-lg mt-0.5 shrink-0"></i>
+                            <div class="text-xs sm:text-sm text-slate-700">
+                                <span class="font-bold text-medical-primary block mb-0.5" id="schedule-banner-title">مواعيد عيادة الحامول:</span>
+                                <span id="schedule-banner-text">يومياً ما عدا الثلاثاء، من الساعة ١٢ ظهراً حتى ٥ مساءً.</span>
+                            </div>
+                        </div>
+
+                        <!-- اليوم المفضل -->
+                        <div>
+                            <label for="preferred-day" class="block text-sm font-bold text-slate-700 mb-2">اليوم المفضل للحضور (حسب أيام عمل الفرع)</label>
+                            <select id="preferred-day"
+                                    class="w-full px-4 py-3.5 rounded-2xl bg-medical-bg border border-slate-200 focus:border-medical-primary focus:bg-white focus:outline-none text-sm transition-colors">
+                                <option value="أقرب موعد متاح بالفرع">أقرب موعد متاح بالفرع</option>
+                            </select>
+                        </div>
+
+                        <!-- زر الإرسال عبر واتساب -->
+                        <button type="submit"
+                                class="w-full py-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold text-base shadow-lg shadow-whatsapp/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>إرسال طلب الحجز عبر واتساب</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- بطاقة الاتصال المباشر وملخص الفروع -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- بطاقة الاتصال المباشر -->
+                    <div class="bg-gradient-to-br from-medical-primary to-medical-dark text-white p-6 sm:p-8 rounded-3xl shadow-soft space-y-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-extrabold">الحجز والاستفسار المباشر</h3>
+                                <p class="text-xs text-slate-200">الرقم الموحد للاتصال والواتساب</p>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-100 leading-relaxed">
+                            للاستفسار عن مواعيد عمل كل فرع أو لحجز موعد مستعجل، يسعدنا تواصلكم مباشرة عبر الاتصال الهاتفي أو رسائل الواتساب:
+                        </p>
+
+                        <div class="space-y-3 pt-1">
+                            <a href="tel:+201043480076" class="flex items-center justify-between p-4 rounded-2xl bg-white text-medical-primary hover:bg-medical-light transition-colors shadow-sm">
+                                <div>
+                                    <span class="block text-xs text-slate-500 font-semibold">اضغط للاتصال الهاتفي</span>
+                                    <span class="font-extrabold text-lg" dir="ltr">+20 104 348 0076</span>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-medical-primary text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                            </a>
+
+                            <a href="https://wa.me/201043480076?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%D8%B5%D9%88%D8%B1" target="_blank" rel="noopener"
+                               class="flex items-center justify-between p-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white transition-colors shadow-sm">
+                                <div>
+                                    <span class="block text-xs text-emerald-100 font-semibold">تواصل فوري عبر واتساب</span>
+                                    <span class="font-extrabold text-base">محادثة واتساب مباشرة</span>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- ملخص سريع للعناوين والمواعيد -->
+                    <div class="bg-white p-6 rounded-3xl shadow-card border border-slate-100 space-y-4">
+                        <h4 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot text-medical-secondary"></i>
+                            <span>دليل العناوين ومواعيد العمل</span>
+                        </h4>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+                            <li class="p-3.5 rounded-xl bg-medical-bg space-y-1">
+                                <strong class="text-medical-primary block">• عيادة الحامول:</strong>
+                                <span class="block">شارع البحر، بجوار التأمين الصحي، برج ريتال.</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200/70 mt-1">
+                                    <i class="fa-regular fa-clock text-medical-primary"></i>
+                                    <span>يومياً ما عدا الثلاثاء (١٢ ظهراً - ٥ مساءً)</span>
+                                </span>
+                            </li>
+                            <li class="p-3.5 rounded-xl bg-medical-bg space-y-1">
+                                <strong class="text-medical-secondary block">• عيادة ٦٩:</strong>
+                                <span class="block">العنابر، بجوار صيدلية د. عبدالله عبدالوهاب.</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200/70 mt-1">
+                                    <i class="fa-regular fa-clock text-medical-secondary"></i>
+                                    <span>الاثنين والجمعة (٥ مساءً - ١٠ مساءً)</span>
+                                </span>
+                            </li>
+                            <li class="p-3.5 rounded-xl bg-medical-bg space-y-1">
+                                <strong class="text-medical-primary block">• عيادة غرب تيرة:</strong>
+                                <span class="block">شارع نقطة الشرطة، أمام صيدلية د. محمود عصفور.</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200/70 mt-1">
+                                    <i class="fa-regular fa-clock text-medical-primary"></i>
+                                    <span>السبت والأحد والأربعاء والخميس (٥ مساءً - ١٠ مساءً)</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. أزرار تواصل سريعة عائمة للموبايل والشاشات -->
+    <!-- شريط سفلي ثابت على الهواتف لسهولة الوصول بيد واحدة -->
+    <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 grid grid-cols-2 gap-2.5 shadow-lg">
+        <a href="https://wa.me/201043480076?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%D8%B5%D9%88%D8%B1" 
+           target="_blank" rel="noopener"
+           class="bg-whatsapp text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>حجز واتساب</span>
+        </a>
+        <a href="tel:+201043480076"
+           class="bg-medical-primary text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>اتصال مباشر</span>
+        </a>
+    </div>
+
+    <!-- زر واتساب عائم للشاشات المتوسطة والكبيرة -->
+    <a href="https://wa.me/201043480076?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%D8%B5%D9%88%D8%B1" 
+       target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"
+       class="hidden sm:flex fixed bottom-6 left-6 z-40 whatsapp-pulse bg-whatsapp hover:bg-whatsapp-dark text-white w-16 h-16 rounded-full shadow-xl items-center justify-center transition-transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-4xl"></i>
+    </a>
+
+    <!-- 9. تذييل الصفحة (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                
+                <!-- معلومات الطبيب -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-white p-1 flex items-center justify-center shrink-0 shadow-sm">
+                            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="شعار عيادات دكتور حسين منصور HM">
+                                <g fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M54 12 L54 27 C54 33 47 36 40 36 C23 36 16 49 16 66 C16 83 23 89 32 89 C42 89 53 79 65 77 C77 75 84 68 84 56" stroke="#1E6B9B"/>
+                                    <path d="M61 12 L61 27 C61 32 65 36 73 36 C91 36 101 41 101 47 C101 52 94 56 88 61" stroke="#4A9BD1"/>
+                                    <path d="M53 43 C53 47 53 51 53 55" stroke="#4A9BD1"/>
+                                    <path d="M32 47 C29 56 28 66 29 74 C30 78 34 78 36 74 C38 69 39 63 40 58 C44 58 49 57 53 55 C53 62 52 70 53 75 C54 78 58 78 60 75" stroke="#439666"/>
+                                    <path d="M60 75 C63 69 65 55 67 47 C70 56 73 63 76 63 C79 63 82 56 85 47 C86 58 86 71 84 79 C81 85 73 87 62 87 L48 87 C43 87 43 93 48 93 L75 93 C80 93 80 99 75 99 L52 99 C47 99 47 105 52 105 L61 105 L61 111" stroke="#4A9BD1"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="block text-lg font-extrabold text-white">عيادات د. حسين منصور</span>
+                            <span class="block text-xs text-slate-400">زميل أمراض الباطنة والكبد والجهاز الهضمي</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        بكالوريوس الطب والجراحة - جامعة الأزهر بالقاهرة. رعاية متكاملة لأمراض الباطنة العامة والحميات، الكبد والجهاز الهضمي، السكر والضغط، والأشعة التليفزيونية.
+                    </p>
+                </div>
+
+                <!-- فروع العيادات -->
+                <div>
+                    <h4 class="text-white font-bold text-base mb-4">فروع العيادات ومواعيدها</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li>
+                            <strong class="text-slate-200">عيادة الحامول:</strong> ش البحر بجوار التأمين الصحي برج ريتال
+                            <span class="block text-xs text-medical-secondary mt-0.5">يومياً ما عدا الثلاثاء (١٢ ظهراً - ٥ مساءً)</span>
+                        </li>
+                        <li>
+                            <strong class="text-slate-200">عيادة ٦٩:</strong> العنابر بجوار صيدلية د. عبدالله عبدالوهاب
+                            <span class="block text-xs text-medical-secondary mt-0.5">الاثنين والجمعة (٥ مساءً - ١٠ مساءً)</span>
+                        </li>
+                        <li>
+                            <strong class="text-slate-200">عيادة غرب تيرة:</strong> ش نقطة الشرطة أمام صيدلية د. محمود عصفور
+                            <span class="block text-xs text-medical-secondary mt-0.5">السبت والأحد والأربعاء والخميس (٥ مساءً - ١٠ مساءً)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- تواصل سريع -->
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold text-base">احجز موعدك الآن</h4>
+                    <p class="text-sm text-slate-400">للحجز والاستفسار عبر الواتساب أو الاتصال المباشر:</p>
+                    <div class="flex flex-col sm:flex-row md:flex-col gap-3">
+                        <a href="https://wa.me/201043480076?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D8%AD%D8%B3%D9%8A%D9%86%20%D9%85%D9%86%D8%B5%D9%88%D8%B1" target="_blank" rel="noopener"
+                           class="px-5 py-3 rounded-xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>حجز عبر واتساب</span>
+                        </a>
+                        <a href="tel:+201043480076"
+                           class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-phone"></i>
+                            <span dir="ltr">01043480076</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© <span id="current-year"></span> جميع الحقوق محفوظة لـ عيادات دكتور حسين منصور.</p>
+                <p>المعلومات الواردة بالموقع للتوعية الطبية ولا تغني عن الكشف الطبي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- الأكواد البرمجية التفاعلية (JavaScript) -->
+    <script>
+        // معالجة بديل الصورة الشخصية في حال عدم وجود الملف المحلي بجانب index.html
+        function handleDoctorImgFallback(imgElement) {
+            imgElement.onerror = null;
+            imgElement.src = 'https://placehold.co/600x650/0F4C81/FFFFFF?text=Dr.+Hussein+Mansour';
+            const helperBtn = document.getElementById('photo-preview-helper');
+            if (helperBtn) {
+                helperBtn.classList.remove('hidden');
+            }
+        }
+
+        // بيانات مواعيد العمل والأيام المتاحة لكل فرع
+        const branchSchedules = {
+            hamool: {
+                title: 'مواعيد عيادة الحامول:',
+                text: 'يومياً ما عدا الثلاثاء، من الساعة ١٢ ظهراً حتى ٥ مساءً.',
+                days: ['السبت', 'الأحد', 'الإثنين', 'الأربعاء', 'الخميس', 'الجمعة']
+            },
+            '69': {
+                title: 'مواعيد عيادة ٦٩:',
+                text: 'الاثنين والجمعة فقط، من الساعة ٥ مساءً حتى الساعة ١٠ مساءً.',
+                days: ['الإثنين', 'الجمعة']
+            },
+            gharb: {
+                title: 'مواعيد عيادة غرب تيرة:',
+                text: 'السبت والأحد والأربعاء والخميس، من الساعة ٥ مساءً حتى الساعة ١٠ مساءً.',
+                days: ['السبت', 'الأحد', 'الأربعاء', 'الخميس']
+            }
+        };
+
+        // تحديث بانر المواعيد وقائمة الأيام المتاحة بناءً على الفرع المختار
+        function updateBranchScheduleUI() {
+            const branchSelect = document.getElementById('clinic-branch');
+            const selectedOption = branchSelect.options[branchSelect.selectedIndex];
+            const branchKey = selectedOption.getAttribute('data-branch-key') || 'hamool';
+            const schedule = branchSchedules[branchKey];
+
+            document.getElementById('schedule-banner-title').textContent = schedule.title;
+            document.getElementById('schedule-banner-text').textContent = schedule.text;
+
+            const daySelect = document.getElementById('preferred-day');
+            daySelect.innerHTML = '<option value="أقرب موعد متاح بالفرع">أقرب موعد متاح بالفرع</option>';
+            schedule.days.forEach(day => {
+                const option = document.createElement('option');
+                option.value = day;
+                option.textContent = day;
+                daySelect.appendChild(option);
+            });
+        }
+
+        // دالة اختيار الفرع من البطاقات والانتقال السلس لنموذج الحجز
+        function selectBranchAndScroll(branchName) {
+            const branchSelect = document.getElementById('clinic-branch');
+            for (let i = 0; i < branchSelect.options.length; i++) {
+                if (branchSelect.options[i].value.includes(branchName)) {
+                    branchSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            updateBranchScheduleUI();
+
+            const bookingSection = document.getElementById('booking');
+            bookingSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // إظهار تنبيه لطيف للمريض
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = `تم اختيار (${branchName}) وتحديث مواعيد العمل المتاحة.`;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // تهيئة مواعيد الفرع الافتراضي والاستماع لتغيير الفرع في النموذج
+            updateBranchScheduleUI();
+            document.getElementById('clinic-branch').addEventListener('change', updateBranchScheduleUI);
+
+            // معاينة فورية للصورة الشخصية عند اختيارها من الجهاز
+            const photoInput = document.getElementById('upload-doctor-photo');
+            if (photoInput) {
+                photoInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            const heroImg = document.getElementById('hero-doctor-img');
+                            const aboutImg = document.getElementById('about-doctor-img');
+                            if (heroImg) heroImg.src = event.target.result;
+                            if (aboutImg) aboutImg.src = event.target.result;
+                            showToast('تم تحديث معاينة صورتك الشخصية بنجاح.');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // قائمة الموبايل
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // الأسئلة الشائعة (Accordion)
+            const faqTriggers = document.querySelectorAll('.faq-trigger');
+            faqTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const parent = trigger.parentElement;
+                    const isActive = parent.classList.contains('active');
+                    
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    if (!isActive) {
+                        parent.classList.add('active');
+                    }
+                });
+            });
+
+            // نظام الإشعارات
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimeout;
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toast.classList.remove('hidden');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3500);
+            }
+
+            // معالجة نموذج الحجز عبر واتساب
+            const bookingForm = document.getElementById('whatsapp-booking-form');
+            const clinicWhatsAppNumber = '201043480076';
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const patientName = document.getElementById('patient-name').value.trim();
+                const clinicBranch = document.getElementById('clinic-branch').value;
+                const visitType = document.getElementById('visit-type').value;
+                const preferredDay = document.getElementById('preferred-day').value;
+
+                if (!patientName) {
+                    showToast('يرجى إدخال اسم المريض أولاً لإتمام الحجز.');
+                    return;
+                }
+
+                // صياغة رسالة واتساب مرتبة شاملة الفرع والخدمة
+                let message = `السلام عليكم، أرغب في حجز موعد في *عيادات دكتور حسين منصور*:\n\n`;
+                message += `👤 *اسم المريض:* ${patientName}\n`;
+                message += `📍 *الفرع:* ${clinicBranch}\n`;
+                message += `🩺 *نوع الخدمة:* ${visitType}\n`;
+                message += `📅 *اليوم المفضل:* ${preferredDay}\n`;
+                message += `\nفي انتظار تأكيد الموعد من سكرتارية العيادة. شكراً لكم.`;
+
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappUrl = `https://wa.me/${clinicWhatsAppNumber}?text=${encodedMessage}`;
+
+                showToast('جاري تحويلك إلى واتساب العيادة لإرسال طلب الحجز...');
+                
+                setTimeout(() => {
+                    window.open(whatsappUrl, '_blank', 'noopener');
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
